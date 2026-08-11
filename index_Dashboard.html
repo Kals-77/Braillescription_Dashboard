@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRAILLESCRIPTION | Prototype</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f8fb;
+      color:#1e293b;
+      line-height:1.6;
+    }
+
+    header{
+      background:#0b2447;
+      color:white;
+      padding:15px 20px;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .logo{
+      font-size:1.4rem;
+      font-weight:bold;
+    }
+
+    .tagline{
+      font-size:0.8rem;
+      opacity:0.8;
+    }
+
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    .hero{
+      padding:70px 20px;
+      text-align:center;
+      background:linear-gradient(135deg,#0b2447,#19376d);
+      color:white;
+    }
+
+    .hero h1{
+      font-size:2.5rem;
+      margin-bottom:15px;
+    }
+
+    .hero p{
+      max-width:800px;
+      margin:auto;
+      margin-bottom:25px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:12px 22px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:bold;
+      margin:5px;
+      cursor:pointer;
+      border:none;
+    }
+
+    .primary{
+      background:#14b8a6;
+      color:white;
+    }
+
+    .secondary{
+      background:white;
+      color:#0b2447;
+    }
+
+    section{
+      padding:60px 20px;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    h2{
+      text-align:center;
+      margin-bottom:30px;
+      color:#0b2447;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      text-align:center;
+    }
+
+    .symbol{
+      width:70px;
+      height:70px;
+      background:#dbeafe;
+      border-radius:50%;
+      margin:0 auto 15px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:bold;
+      color:#0b2447;
+      cursor:pointer;
+    }
+
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .step{
+      background:white;
+      padding:25px;
+      border-radius:12px;
+      border-top:4px solid #14b8a6;
+    }
+
+    .shop-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .product{
+      background:white;
+      border-radius:12px;
+      padding:20px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .product img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+      border-radius:10px;
+      margin-bottom:15px;
+    }
+
+    .price{
+      font-size:1.4rem;
+      font-weight:bold;
+      color:#0b2447;
+      margin:10px 0;
+    }
+
+    .cart-box,
+    .checkout-box,
+    .admin-box{
+      background:white;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      margin-top:20px;
+    }
+
+    input, select, textarea{
+      width:100%;
+      padding:12px;
+      margin:10px 0;
+      border:1px solid #cbd5e1;
+      border-radius:8px;
+    }
+
+    button{
+      padding:12px 18px;
+      border:none;
+      border-radius:8px;
+      background:#0b2447;
+      color:white;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .timeline{
+      margin-top:20px;
+    }
+
+    .timeline div{
+      padding:12px;
+      border-left:3px solid #cbd5e1;
+      margin-left:10px;
+    }
+
+    .active{
+      border-color:#14b8a6 !important;
+      color:#0f766e;
+      font-weight:bold;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    footer{
+      background:#0b2447;
+      color:white;
+      text-align:center;
+      padding:25px;
+      margin-top:40px;
+    }
+
+    .accessibility{
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      z-index:2000;
+    }
+
+    .high-contrast{
+      background:black;
+      color:white;
+    }
+
+    .high-contrast .card,
+    .high-contrast .product,
+    .high-contrast .cart-box,
+    .high-contrast .checkout-box,
+    .high-contrast .admin-box,
+    .high-contrast .step{
+      background:#111827;
+      color:white;
+    }
+
+    .high-contrast input,
+    .high-contrast textarea,
+    .high-contrast select{
+      background:#1f2937;
+      color:white;
+      border-color:#475569;
+    }
+
+    .large-text{
+      font-size:1.1rem;
+    }
+
+    @media(max-width:768px){
+      .hero h1{
+        font-size:2rem;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div>
+      <div class="logo">BRAILLESCRIPTION</div>
+      <div class="tagline">An Intelligent Design for Independent Living</div>
+    </div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">How It Works</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#track">Track</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#admin">Admin</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Making Medication Instructions Accessible Beyond Vision.</h1>
+  <p>
+    Braillescription is a tactile medication-labeling system designed to help
+    visually impaired users independently interpret prescribed dosage, timing
+    and meal-related instructions.
+  </p>
+  <a class="btn primary" href="#shop">Order Braillescription</a>
+  <a class="btn secondary" href="#about">Explore Our Innovation</a>
+</section>
+
+<section id="about">
+  <h2>One Standardized Tactile System. Seven Simple Medication Instructions.</h2>
+
+  <div class="cards">
+    <div class="card"><div class="symbol" onclick="showMeaning('Morning')">☀</div><h3>Morning</h3></div>
+    <div class="card"><div class="symbol" onclick="showMeaning('Afternoon')">◐</div><h3>Afternoon</h3></div>
+    <div class="card"><div class="symbol" onclick="showMeaning('Night')">🌙</div><h3>Night</h3></div>
+    <div class="card"><div class="symbol" onclick="showMeaning('Before Meal Full')">BF</div><h3>Before Meal – Full</h3></div>
+    <div class="card"><div class="symbol" onclick="showMeaning('Before Meal Half')">B½</div><h3>Before Meal – Half</h3></div>
+    <div class="card"><div class="symbol" onclick="showMeaning('After Meal Full')">AF</div><h3>After Meal – Full</h3></div>
+    <div class="card"><div class="symbol" onclick="showMeaning('After Meal Half')">A½</div><h3>After Meal – Half</h3></div>
+  </div>
+
+  <p id="meaning" style="text-align:center;margin-top:20px;font-weight:bold;"></p>
+</section>
+
+<section>
+  <h2>When Medication Information Is Visual, Independence Becomes Difficult.</h2>
+  <div class="cards">
+    <div class="card"><h3>Visual Dependence</h3><p>Medication instructions are predominantly visual and can create barriers for people with visual impairment.</p></div>
+    <div class="card"><h3>Caregiver Reliance</h3><p>Users may become dependent on caregivers to interpret dosage and timing information.</p></div>
+    <div class="card"><h3>Need for Standardization</h3><p>There is a need for simple, affordable and standardized tactile medication labeling.</p></div>
+  </div>
+</section>
+
+<section id="work">
+  <h2>How It Works</h2>
+  <div class="steps">
+    <div class="step"><h3>Step 1</h3><p>Prescription instructions are interpreted by the user, caregiver or healthcare professional.</p></div>
+    <div class="step"><h3>Step 2</h3><p>The appropriate tactile labels are selected based on timing, dosage pattern and meal relationship.</p></div>
+    <div class="step"><h3>Step 3</h3><p>Labels are attached to the corresponding medication packaging for easy tactile identification.</p></div>
+    <div class="step"><h3>Step 4</h3><p>The user identifies the tactile pattern by touch. Braillescription is an accessibility aid and does not replace professional medical advice.</p></div>
+  </div>
+</section>
+
+<section id="shop">
+  <h2>Products / Shop</h2>
+
+  <div class="shop-grid">
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80" alt="Braillescription tactile medication labels" />
+      <h3>Braillescription – 5 Set</h3>
+      <p>7 tactile medication instruction labels.</p>
+      <div class="price">₹30</div>
+      <button onclick="addToCart('1 Set',20)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" alt="Braillescription 5 sets tactile medication labels" />
+      <h3>Braillescription – 10 Sets</h3>
+      <p>35 tactile medication instruction labels.</p>
+      <div class="price">₹60</div>
+      <button onclick="addToCart('5 Sets',30)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80" alt="Braillescription 10 sets tactile medication labels" />
+      <h3>Braillescription – 50 Sets</h3>
+      <p>70 tactile medication instruction labels.</p>
+      <div class="price">₹250</div>
+      <button onclick="addToCart('50 Sets',250)">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="cart-box">
+    <h3>Cart</h3>
+    <div id="cartItems">Cart is empty.</div>
+    <p style="margin-top:15px;font-weight:bold;">Total: ₹<span id="cartTotal">0</span></p>
+  </div>
+</section>
+
+<section id="checkout">
+  <h2>Checkout</h2>
+
+  <div class="checkout-box">
+    <input type="text" id="name" placeholder="Full Name" />
+    <input type="text" id="mobile" placeholder="Mobile Number" />
+    <input type="email" id="email" placeholder="Email Address" />
+    <textarea id="address" placeholder="Complete Shipping Address" rows="4"></textarea>
+
+    <button onclick="placeOrder()">Place Order</button>
+
+    <div id="orderResult" style="margin-top:20px;"></div>
+  </div>
+</section>
+
+<section id="track">
+  <h2>Track Order</h2>
+
+  <div class="checkout-box">
+    <input type="text" id="trackId" placeholder="Enter Order ID" />
+    <button onclick="trackOrder()">Track</button>
+
+    <div id="trackingResult" class="timeline"></div>
+  </div>
+</section>
+
+<section id="admin">
+  <h2>Admin Authentication</h2>
+
+  <div class="admin-box" id="loginBox">
+    <input type="text" id="adminUser" placeholder="Admin Username" />
+    <input type="password" id="adminPass" placeholder="Password" />
+    <button onclick="adminLogin()">Login</button>
+
+    <p style="margin-top:10px;font-size:0.9rem;">
+      Demo: <strong>admin / admin123</strong>
+    </p>
+  </div>
+
+  <div class="admin-box hidden" id="dashboard">
+    <h3>Admin Dashboard</h3>
+
+    <div class="cards" style="margin-top:20px;">
+      <div class="card"><h4>Total Orders</h4><p id="totalOrders">0</p></div>
+      <div class="card"><h4>Pending Orders</h4><p id="pendingOrders">0</p></div>
+      <div class="card"><h4>Revenue</h4><p>₹<span id="revenue">0</span></p></div>
+    </div>
+
+    <div style="margin-top:25px;">
+      <h4>Update Latest Order Status</h4>
+      <select id="statusSelect">
+        <option>Order Received</option>
+        <option>Payment Confirmed</option>
+        <option>Processing</option>
+        <option>Packed</option>
+        <option>Shipped</option>
+        <option>Delivered</option>
+        <option>Cancelled</option>
+      </select>
+
+      <button onclick="updateStatus()">Update Status</button>
+    </div>
+
+    <button onclick="logout()" style="margin-top:20px;background:#dc2626;">Logout</button>
+  </div>
+</section>
+
+<section>
+  <h2>Intellectual Property & Recognition</h2>
+
+  <div class="cards">
+    <div class="card"><h3>IP Documentation</h3><p>[Insert verified copyright or IP documentation]</p></div>
+    <div class="card"><h3>Patent Status</h3><p>[Insert exact patent status provided by the administrator]</p></div>
+    <div class="card"><h3>Recognition</h3><p>[Insert verified competition recognition, institutional support, or media coverage]</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Real-World Validation & User Interaction</h2>
+
+  <div class="cards">
+    <div class="card"><h3>Prototype Interaction</h3><p>Prototype interaction with visually impaired participants.</p></div>
+    <div class="card"><h3>User Feedback Session</h3><p>Structured user feedback and accessibility observation session.</p></div>
+    <div class="card"><h3>Community Validation</h3><p>Field-level interaction and community validation activities.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="steps">
+    <div class="step"><h3>What is Braillescription?</h3><p>A tactile medication-labeling accessibility aid designed to help users interpret selected medication instructions through touch.</p></div>
+    <div class="step"><h3>Does it require internet?</h3><p>No. The tactile labeling concept is designed to work offline.</p></div>
+    <div class="step"><h3>Can hospitals or NGOs place bulk orders?</h3><p>Yes. Institutional and bulk ordering workflows can be supported through a dedicated enquiry process.</p></div>
+    <div class="step"><h3>Does it replace medical advice?</h3><p>No. Braillescription is an accessibility aid and does not replace prescriptions or advice from a qualified healthcare professional.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+
+  <div class="checkout-box">
+    <input type="text" placeholder="Your Name" />
+    <input type="email" placeholder="Your Email" />
+    <input type="text" placeholder="Mobile Number" />
+    <textarea rows="5" placeholder="Your Message"></textarea>
+    <button>Send Message</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 BRAILLESCRIPTION — Prototype Demonstration</p>
+  <p style="font-size:0.9rem;margin-top:8px;">
+    Braillescription is an accessibility aid for medication instructions and does not replace professional medical advice.
+  </p>
+</footer>
+
+<div class="accessibility">
+  <button onclick="toggleAccessibility()">Accessibility Mode</button>
+</div>
+
+<script>
+  const meanings = {
+    "Morning":"Take medicine in the morning.",
+    "Afternoon":"Take medicine in the afternoon.",
+    "Night":"Take medicine at night.",
+    "Before Meal Full":"Take a full dose before a meal.",
+    "Before Meal Half":"Take a half dose before a meal.",
+    "After Meal Full":"Take a full dose after a meal.",
+    "After Meal Half":"Take a half dose after a meal."
+  };
+
+  function showMeaning(type){
+    document.getElementById("meaning").innerText = meanings[type];
+  }
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function addToCart(name, price){
+    cart.push({name, price});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+  }
+
+  function renderCart(){
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+
+    if(cart.length === 0){
+      cartItems.innerHTML = "Cart is empty.";
+      cartTotal.innerText = 0;
+      return;
+    }
+
+    let html = "";
+    let total = 0;
+
+    cart.forEach((item, index) => {
+      total += item.price;
+      html += `
+        <div style='display:flex;justify-content:space-between;align-items:center;margin:10px 0;padding:10px;border-bottom:1px solid #e2e8f0;'>
+          <span>${item.name} - ₹${item.price}</span>
+          <button onclick='removeItem(${index})' style='background:#dc2626;padding:6px 10px;'>Remove</button>
+        </div>
+      `;
+    });
+
+    cartItems.innerHTML = html;
+    cartTotal.innerText = total;
+  }
+
+  function removeItem(index){
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+  }
+
+  function placeOrder(){
+    const name = document.getElementById("name").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const address = document.getElementById("address").value.trim();
+
+    if(!name || !mobile || !email || !address){
+      alert("Please fill all fields.");
+      return;
+    }
+
+    if(cart.length === 0){
+      alert("Your cart is empty.");
+      return;
+    }
+
+    const orderId = "BRL-2026-" + Math.floor(Math.random() * 100000).toString().padStart(5,"0");
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+    const order = {
+      orderId,
+      name,
+      mobile,
+      email,
+      address,
+      total,
+      status:"Order Received"
+    };
+
+    localStorage.setItem("lastOrder", JSON.stringify(order));
+
+    document.getElementById("orderResult").innerHTML = `
+      <div style='padding:20px;background:#ecfdf5;border-radius:10px;border:1px solid #10b981;'>
+        <h3>Your Braillescription order has been received.</h3>
+        <p><strong>Order ID:</strong> ${orderId}</p>
+        <p><strong>Customer:</strong> ${name}</p>
+        <p><strong>Amount:</strong> ₹${total}</p>
+        <p><strong>Status:</strong> Order Received</p>
+      </div>
+    `;
+
+    cart = [];
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+    updateDashboard();
+  }
+
+  function trackOrder(){
+    const id = document.getElementById("trackId").value.trim();
+    const order = JSON.parse(localStorage.getItem("lastOrder"));
+
+    if(order && order.orderId === id){
+      const statuses = [
+        "Order Received",
+        "Payment Confirmed",
+        "Processing",
+        "Packed",
+        "Shipped",
+        "Delivered"
+      ];
+
+      const currentIndex = statuses.indexOf(order.status);
+
+      let html = "";
+
+      statuses.forEach((status, index) => {
+        html += `<div class='${index <= currentIndex ? "active" : ""} '>
+          ${index < currentIndex ? "✓" : index === currentIndex ? "●" : "○"} ${status}
+        </div>`;
+      });
+
+      document.getElementById("trackingResult").innerHTML = html;
+    } else {
+      document.getElementById("trackingResult").innerHTML = "<p>Order not found.</p>";
+    }
+  }
+
+  function adminLogin(){
+    const user = document.getElementById("adminUser").value;
+    const pass = document.getElementById("adminPass").value;
+
+    if(user === "admin" && pass === "admin123"){
+      localStorage.setItem("adminLoggedIn", "true");
+      showDashboard();
+    } else {
+      alert("Invalid credentials");
+    }
+  }
+
+  function showDashboard(){
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    updateDashboard();
+  }
+
+  function updateDashboard(){
+    const order = JSON.parse(localStorage.getItem("lastOrder"));
+
+    if(order){
+      document.getElementById("totalOrders").innerText = 1;
+      document.getElementById("pendingOrders").innerText = order.status === "Delivered" ? 0 : 1;
+      document.getElementById("revenue").innerText = order.total;
+    }
+  }
+
+  function updateStatus(){
+    const order = JSON.parse(localStorage.getItem("lastOrder"));
+
+    if(order){
+      order.status = document.getElementById("statusSelect").value;
+      localStorage.setItem("lastOrder", JSON.stringify(order));
+      alert("Order status updated!");
+      updateDashboard();
+    } else {
+      alert("No order available.");
+    }
+  }
+
+  function logout(){
+    localStorage.removeItem("adminLoggedIn");
+    location.reload();
+  }
+
+  function toggleAccessibility(){
+    document.body.classList.toggle("high-contrast");
+    document.body.classList.toggle("large-text");
+  }
+
+  if(localStorage.getItem("adminLoggedIn") === "true"){
+    showDashboard();
+  }
+
+  renderCart();
+</script>
+
+</body>
+</html>
