@@ -7,11 +7,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     initializeNavbar();
-    initializeScrollReveal();
-    initializeCardEffects();
     initializeButtonRipples();
-    initializeFloatingParticles();
-    initializePageAnimations();
     initializeLocalStorageData();
 
 });

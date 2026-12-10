@@ -369,8 +369,11 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important;}}
 
 </style>
+  <link rel="stylesheet" href="premium.css">
+<link rel="stylesheet" href="aurora.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="navbar">
     <div class="logo">BRAILLESCRIPTION</div>
@@ -380,11 +383,11 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
       <a href="discover.html">Discover</a>
       <a href="order.html">Order</a>
       <a href="impact.html">Impact</a>
-      <a href="admin.html" class="active">Admin</a>
+<a href="admin.html" class="active">Admin</a>
     </nav>
   </header>
 
-  <section class="hero">
+  <section class="hero" id="main-content">
     <h1>Admin Dashboard</h1>
     <p>Manage the Braillescription prototype content, products, gallery information, and customer orders from one place.</p>
   </section>
@@ -464,7 +467,7 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
 
       <div class="panel">
 
-        <h2>Gallery Management</h2>
+        <h2>Gallery Management</h2><label for="galleryUpload">Upload a local image (optional)</label><input id="galleryUpload" type="file" accept="image/png,image/jpeg,image/webp">
 
         <p>Add image file names that are stored in your project folder.</p>
 
@@ -478,7 +481,7 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
           <input type="text" id="galleryCaption" placeholder="Example: Community Workshop">
         </div>
 
-        <button class="btn btn-primary" onclick="addGalleryItem()">
+        <div class="form-group"><label for="galleryEvent">Photo destination</label><select id="galleryEvent"><option value="">Community gallery</option><option value="eureka">Eureka! 2026 · IIT Bombay</option><option value="yuva">YUVA Spark 2026 · KBC NMU</option><option value="summit">IIT Bombay e-Summit 2026</option><option value="ideathon">NMIMS Ideathon 2.0</option><option value="herkeys">HerKeys</option><option value="business">Best Business Idea</option></select></div><button class="btn btn-primary" onclick="addGalleryItem()">
           Add Gallery Item
         </button>
 
@@ -506,7 +509,7 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
 
     <div class="orders-panel">
 
-      <h2>Customer Orders</h2>
+      <h2>Customer Orders</h2><p class="local-note">Local demonstration dashboard. Not authenticated; do not use for real customer records.</p>
 
       <div id="ordersContainer">
         <div class="empty">No orders found.</div>
@@ -587,7 +590,7 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
       const price = document.getElementById('productPrice').value.trim();
       const description = document.getElementById('productDescription').value.trim();
 
-      if(!name || !price){
+      if(!name || !price || !Number.isFinite(Number(price)) || Number(price)<=0){
         alert('Please enter product name and price.');
         return;
       }
@@ -614,7 +617,8 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
     // Add gallery item
     function addGalleryItem(){
 
-      const image = document.getElementById('galleryImage').value.trim();
+      if(document.getElementById('galleryUpload').files.length && !window.pendingGalleryImage){alert('Please wait for the image to load.');return;}
+      const image = window.pendingGalleryImage || document.getElementById('galleryImage').value.trim();
       const caption = document.getElementById('galleryCaption').value.trim();
 
       if(!image){
@@ -626,10 +630,12 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
 
       gallery.push({
         image,
-        caption
+        caption,
+        event: document.getElementById("galleryEvent").value
       });
 
-      localStorage.setItem('brailleGallery', JSON.stringify(gallery));
+      try { localStorage.setItem('brailleGallery', JSON.stringify(gallery)); } catch(e) { alert('Browser storage is full. Choose a smaller image.'); return; }
+      window.pendingGalleryImage = ''; document.getElementById('galleryUpload').value='';
 
       document.getElementById('galleryImage').value = '';
       document.getElementById('galleryCaption').value = '';
@@ -640,6 +646,7 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
     }
 
     // Render orders
+    function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
     function renderOrders(){
 
       const orders = JSON.parse(localStorage.getItem('brailleOrders')) || [];
@@ -659,16 +666,16 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
           <div class="order-header">
 
             <div>
-              <strong>${order.orderId}</strong>
+              <strong>${escapeHTML(order.orderId)}</strong>
             </div>
 
-            <span class="status">${order.status}</span>
+            <span class="status">${escapeHTML(order.status)}</span>
 
           </div>
 
-          <p><strong>Customer:</strong> ${order.customerName}</p>
-          <p><strong>Total:</strong> ${order.total}</p>
-          <p><strong>Date:</strong> ${order.date}</p>
+          <p><strong>Customer:</strong> ${escapeHTML(order.customerName)}</p>
+          <p><strong>Total:</strong> ${escapeHTML(order.total)}</p>
+          <p><strong>Date:</strong> ${escapeHTML(order.date)}</p>
 
           <div style="margin-top:1rem;">
             <button class="btn btn-danger" onclick="deleteOrder(${index})">
@@ -768,6 +775,8 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
 
   </script>
 
+<script src="enhancements.js"></script>
+<script src="aurora.js"></script>
 </body>
 </html>
 

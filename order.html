@@ -361,8 +361,11 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important;}}
 
 </style>
+  <link rel="stylesheet" href="premium.css">
+<link rel="stylesheet" href="aurora.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="navbar">
     <div class="logo">BRAILLESCRIPTION</div>
@@ -372,11 +375,11 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
       <a href="discover.html">Discover</a>
       <a href="order.html" class="active">Order</a>
       <a href="impact.html">Impact</a>
-      <a href="admin.html">Admin</a>
+<a href="admin.html">Admin</a>
     </nav>
   </header>
 
-  <section class="hero">
+  <section class="hero" id="main-content">
     <div>
       <h1>Order Braillescription</h1>
       <p>Choose the sticker sets you need and place your order through this interactive prototype.</p>
@@ -407,7 +410,7 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
 
       <div class="product-card">
         <h3>50 Sets</h3>
-        <p> tactile stickers</p>
+        <p>350 tactile stickers</p>
         <div class="price">₹300</div>
         <button class="btn" onclick="addToCart('50 Sets',300)">Add to Cart</button>
       </div>
@@ -445,7 +448,7 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
 
       <div class="checkout-box">
 
-        <h2>Customer Information</h2>
+        <h2>Customer Information</h2><p class="local-note">Prototype checkout: orders are saved in this browser only. No payment is collected or order transmitted.</p>
 
         <form id="orderForm">
 
@@ -469,7 +472,7 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
 
         </form>
 
-        <div class="confirmation" id="confirmationBox"></div>
+        <div class="confirmation" id="confirmationBox" role="status"></div>
 
       </div>
 
@@ -491,6 +494,7 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
 
   <script>
 
+    function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
     let cart = JSON.parse(localStorage.getItem('brailleCart')) || [];
 
     function saveCart(){
@@ -550,7 +554,7 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
         return `
           <div class="cart-item">
             <div>
-              <strong>${item.name}</strong><br>
+              <strong>${escapeHTML(item.name)}</strong><br>
               Qty: ${item.quantity}
             </div>
 
@@ -598,7 +602,7 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
       confirmation.innerHTML = `
         <strong>🎉 Order Received Successfully!</strong><br><br>
         <strong>Order ID:</strong> ${orderId}<br>
-        <strong>Customer:</strong> ${customerName}<br>
+        <strong>Customer:</strong> ${escapeHTML(customerName)}<br>
         <strong>Status:</strong> ORDER RECEIVED<br>
         <strong>Date:</strong> ${new Date().toLocaleString()}
       `;
@@ -656,6 +660,8 @@ input:focus,textarea:focus,select:focus{border-color:#B99A59!important;box-shado
 
   </script>
 
+<script src="enhancements.js"></script>
+<script src="aurora.js"></script>
 </body>
 </html>
 
